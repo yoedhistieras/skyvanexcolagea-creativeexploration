@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colagea: Creative Exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --ink-muted: #5a5855;
+    --ink-faint: #9b9894;
+    --surface: #faf9f7;
+    --surface-alt: #f2f0ec;
+    --surface-card: #ffffff;
+    --border: #e4e0da;
+    --border-strong: #cdc8c0;
+    --men-base: #1a3a5c;
+    --men-mid: #2e5f8e;
+    --men-light: #deeaf5;
+    --men-accent: #4a90d9;
+    --women-base: #5c1a38;
+    --women-mid: #8e2e57;
+    --women-light: #f5dee8;
+    --women-accent: #d94a7e;
+    --reddit-base: #c44c1e;
+    --reddit-light: #fdeee7;
+    --verified-bg: #eaf4ee;
+    --verified-text: #2a6b3e;
+    --warn-bg: #fef6e7;
+    --warn-text: #7a5200;
+    --tag-bg: #f0ede8;
+    --tag-text: #3d3a36;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- HEADER ---- */
+  .site-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 52px 48px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .header-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 20px;
+    max-width: 700px;
+  }
+
+  .header-title em {
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .header-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .header-chip strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ---- INTRO NOTE ---- */
+  .intro-note {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+  }
+
+  .intro-note p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    max-width: 800px;
+    line-height: 1.7;
+  }
+
+  .intro-note strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ---- NAV ---- */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sticky-nav::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-faint);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    text-decoration: none;
+    display: block;
+  }
+
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active-m { color: var(--men-base); border-bottom-color: var(--men-base); }
+  .nav-tab.active-w { color: var(--women-base); border-bottom-color: var(--women-base); }
+
+  /* ---- LAYOUT ---- */
+  .main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  /* ---- SECTION HEADER ---- */
+  .section-header {
+    padding: 56px 0 32px;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.men { background: var(--men-light); }
+  .section-icon.women { background: var(--women-light); }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .section-title.men { color: var(--men-base); }
+  .section-title.women { color: var(--women-base); }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .section-count {
+    margin-left: auto;
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    opacity: .12;
+  }
+
+  .section-count.men { color: var(--men-base); }
+  .section-count.women { color: var(--women-base); }
+
+  /* ---- DIVIDER LABEL ---- */
+  .divider-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 28px;
+  }
+
+  .divider-label::before,
+  .divider-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-label span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+
+  .divider-label.reddit span {
+    background: var(--reddit-light);
+    color: var(--reddit-base);
+    border-color: #f0c4ad;
+  }
+
+  /* ---- ANGLE CARD ---- */
+  .angle-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+  }
+
+  .angle-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    border-color: var(--border-strong);
+  }
+
+  .angle-card.reddit-src { border-left: 3px solid var(--reddit-base); }
+  .angle-card.men-src { border-left: 3px solid var(--men-mid); }
+  .angle-card.women-src { border-left: 3px solid var(--women-mid); }
+
+  /* card header */
+  .card-header {
+    padding: 20px 24px 16px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: start;
+    user-select: none;
+  }
+
+  .card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    width: 44px;
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .card-num.men { color: var(--men-base); }
+  .card-num.women { color: var(--women-base); }
+  .card-num.men-reddit { color: var(--men-mid); opacity: .7; }
+  .card-num.women-reddit { color: var(--women-mid); opacity: .7; }
+
+  .card-title-block { flex: 1; }
+
+  .card-source-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .source-pill {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .source-pill.original { background: #eeeaf3; color: #4a3878; }
+  .source-pill.reddit { background: var(--reddit-light); color: var(--reddit-base); }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 400;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid var(--border);
+  }
+
+  .tag.tof { background: #fff9e6; color: #7a5500; border-color: #f0e4b0; }
+  .tag.mof { background: #e8f4ff; color: #1a4d7a; border-color: #b8d8f0; }
+  .tag.pas { background: #fce8e8; color: #7a1a1a; border-color: #f0c0c0; }
+  .tag.bab { background: #e8f8ee; color: #1a6b3a; border-color: #b0e0c4; }
+  .tag.life { background: #f0f0ff; color: #3a3a8a; border-color: #c8c8f0; }
+  .tag.edu { background: #fff0e8; color: #7a4400; border-color: #f0d0b0; }
+  .tag.red-area { background: #fce8e8; color: #991a1a; border-color: #f0b0b0; font-weight: 500; }
+  .tag.white-space { background: #eaf4ee; color: #1a6b3a; border-color: #a0d8b0; font-weight: 500; }
+
+  .chevron {
+    color: var(--ink-faint);
+    font-size: 18px;
+    transition: transform .2s;
+    padding-top: 4px;
+  }
+
+  /* card body (collapsible) */
+  .card-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-body.open { display: block; }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  /* hooks */
+  .hooks-section { margin-bottom: 18px; }
+
+  .hooks-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+
+  .headline-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+
+  .headline-box p {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .headline-box p:last-child { margin-bottom: 0; }
+
+  .hook-list { list-style: none; }
+
+  .hook-list li {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    padding: 7px 0 7px 18px;
+    border-bottom: 1px dashed var(--border);
+    position: relative;
+  }
+
+  .hook-list li:last-child { border-bottom: none; }
+  .hook-list.static-hooks li::before { content: 'S'; font-style:normal; font-size:9px; font-weight:600; width:16px; height:16px; background:#e4e0da; color:#5a5855; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; top:8px; left:0; }
+  .hook-list.video-hooks li::before { content: 'V'; font-style:normal; font-size:9px; font-weight:600; width:16px; height:16px; background:#deeaf5; color:#1a3a5c; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; top:8px; left:0; }
+  .hook-list.punch-hooks li::before { content: 'P'; font-style:normal; font-size:9px; font-weight:600; width:16px; height:16px; background:#eaf4ee; color:#1a6b3a; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; top:8px; left:0; }
+  .hook-list.static-hooks li, .hook-list.video-hooks li, .hook-list.punch-hooks li { padding-left: 22px; font-style:normal; }
+
+
+  .hook-list li::before {
+    content: '"';
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.4;
+  }
+
+  /* meta grid */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-cell {
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .meta-cell-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+
+  .meta-cell-val {
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* verification row */
+  .verify-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .verify-chip {
+    font-size: 11px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+
+  .verify-chip.ok { background: var(--verified-bg); color: var(--verified-text); }
+  .verify-chip.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  .verify-chip::before {
+    font-size: 12px;
+    margin-right: 5px;
+  }
+
+  .verify-chip.ok::before { content: '✓'; }
+  .verify-chip.warn::before { content: '⚠'; }
+
+  /* note */
+  .card-note {
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-left: 3px solid;
+  }
+
+  .card-note.men-note { background: #deeaf5; color: var(--men-base); border-color: var(--men-mid); }
+  .card-note.women-note { background: var(--women-light); color: var(--women-base); border-color: var(--women-mid); }
+  .card-note.green-note { background: var(--verified-bg); color: var(--verified-text); border-color: #4a9e60; }
+  .card-note.amber-note { background: var(--warn-bg); color: var(--warn-text); border-color: #d4900a; }
+
+  /* ---- SUMMARY TABLE ---- */
+  .summary-section {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .summary-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .summary-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--surface-card);
+  }
+
+  .summary-card-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .summary-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .summary-card.is-men .summary-card-num { color: var(--men-mid); }
+  .summary-card.is-women .summary-card-num { color: var(--women-mid); }
+  .summary-card.is-reddit { border-left: 3px solid var(--reddit-base); }
+
+  /* ---- FOOTER ---- */
+  .site-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 32px 48px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 700px) {
+    .site-header, .intro-note, .sticky-nav, .site-footer { padding-left: 20px; padding-right: 20px; }
+    .main { padding-left: 20px; padding-right: 20px; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .verify-row { grid-template-columns: 1fr; }
+    .section-count { display: none; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-label">Skyvane x Colagea</div>
+  <h1 class="header-title">Creative<br><em>Exploration</em></h1>
+  <p style="color:rgba(255,255,255,.55);font-size:14px;max-width:580px;line-height:1.7;margin-top:10px;">
+    20 creative directions across the Men and Women SKUs. Each one is grounded in audience research, Reddit community signals, and verified Colagea product claims. Share your feedback and we will take it from there.
+  </p>
+  <div class="header-meta">
+    <span class="header-chip"><strong>20</strong> angles total</span>
+    <span class="header-chip"><strong>10</strong> Men</span>
+    <span class="header-chip"><strong>10</strong> Women</span>
+    <span class="header-chip"><strong>8</strong> Reddit-sourced</span>
+    <span class="header-chip">Objective: Purchase</span>
+    <span class="header-chip">All claims verified against Colagea PDPs</span>
+    <span class="header-chip">April 2026</span>
+  </div>
+</header>
+
+<!-- INTRO NOTE -->
+<div class="intro-note">
+  <p>
+    These are working creative directions put together by <strong>Skyvane</strong> for your review. Once you have had a look and shared your thoughts, we will take the angles forward into full creative production on our end. Angles marked
+    <span style="display:inline-flex;align-items:center;gap:4px;background:var(--reddit-light);color:var(--reddit-base);border-radius:12px;padding:1px 8px;font-size:11px;font-weight:500;">Reddit</span>
+    are grounded in documented community language from r/tressless, r/bald, r/FemaleHairLoss, and r/birthcontrol. Real frustrations, real language, not guesswork.
+    One thing to confirm on your end before we produce <strong>M5</strong>: the $23/month entry price and 60-day guarantee. The live site shows slightly different figures across pages and we want to make sure the copy matches exactly what customers see at checkout.
+  </p>
+  <div style="display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <span style="font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;background:#fce8e8;color:#991a1a;border:1px solid #f0b0b0;white-space:nowrap;">Red Area</span>
+      <span style="font-size:12px;color:var(--ink-muted);">Angle territory already used by competitors. Still runnable, but needs a clear differentiator to cut through.</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;">
+      <span style="font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;background:#eaf4ee;color:#1a6b3a;border:1px solid #a0d8b0;white-space:nowrap;">White Space</span>
+      <span style="font-size:12px;color:var(--ink-muted);">No competitor is running this angle at meaningful scale. First-mover advantage available.</span>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="#men" class="nav-tab active-m">Men (M1-M10)</a>
+  <a href="#m-original" class="nav-tab">M1-M6 Core</a>
+  <a href="#m-reddit" class="nav-tab">M7-M10 Reddit</a>
+  <a href="#women" class="nav-tab active-w">Women (W1-W10)</a>
+  <a href="#w-original" class="nav-tab">W1-W6 Core</a>
+  <a href="#w-reddit" class="nav-tab">W7-W10 Reddit</a>
+  <a href="#summary" class="nav-tab">Quick Ref</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ===== MEN SECTION ===== -->
+  <div id="men" class="section-header">
+    <div class="section-icon men">💈</div>
+    <div>
+      <h2 class="section-title men">Men's SKU Angles</h2>
+      <p class="section-subtitle">10 angles: 6 core + 4 Reddit-sourced. Target audience: US male, 22-48.</p>
+    </div>
+    <div class="section-count men">10</div>
+  </div>
+
+  <div id="m-original"></div>
+  <div class="divider-label"><span>Core Angles: M1 to M6</span></div>
+
+  <!-- M1 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M1</span>
+      <div class="card-title-block">
+        <div class="card-source-row">
+          <span class="source-pill original">Original</span>
+        </div>
+        <div class="card-title">The Delivery Indictment</div>
+        <div class="card-tags">
+          <span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag red-area">Red Area</span>
+        </div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Everything men have tried failed for the same structural reason: the active ingredients never reached the follicle. Colagea's X-Liftin Complex and 0.5mm gold micro-needles create channels to deliver actives directly to the root. Win on credibility, not aggression. This is AlphaInfuse's territory too, but they run it with a fake "Dr. Carter." Colagea runs it with a real n=128 clinical study.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Your serum never reached your follicle. That is why it stopped working.</li><li>4 years of products. 0% absorption at the root.</li><li>The formula was fine. The delivery system failed you.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>Everything you have tried worked on the surface. Hair loss does not live on the surface.</li><li>If it sits on your scalp, it cannot fix what is underneath.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Micro-Infuse delivers actives 4x deeper. Directly to where growth begins.</li><li>Clinical-grade micro-needles. Not a serum. Not a supplement. A delivery system.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC talking head / Motion graphic with stat overlays</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">0.5mm gold micro-needles (Men PDP)</div>
+        <div class="verify-chip ok">4x deeper absorption (get.colagea.co LP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M2</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">The Barber Moment</div>
+        <div class="card-tags"><span class="tag bab">BAB</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Identity-first. The product is not the hero, the version of the man he becomes is. No competitor in the micro-infusion category runs this angle. Works across ethnicities. Especially strong for Black men's hairline and braids segment. Product shown only in the final 3 seconds.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>My barber asked what changed.</li><li>The cap came off. For good.</li><li>He noticed. I said nothing.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>First time in 3 years I did not ask my barber to work around the thin spots.</li><li>Style your hair without hiding anything. Week 6.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Two minutes, twice a week. Week 4 is when people start noticing.</li><li>82% of users felt more confident about their hair by week 4.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC Reel (15-25 sec), product reveal final 3 sec only</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Style your hair without hiding anything", Colagea homepage testimonial</div>
+        <div class="verify-chip ok">Visible improvement from week 4 (get.colagea.co clinical stats)</div>
+      </div>
+      <div class="card-note green-note">Priority angle. No one in the micro-infusion category runs identity-led creative at volume. First-mover advantage is real here.</div>
+    </div>
+  </div>
+
+  <!-- M3 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M3</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">The Protocol Man</div>
+        <div class="card-tags"><span class="tag life">Lifestyle</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Targets the AG1/Whoop psychographic. Men who already optimize sleep, training, and nutrition. Reframes hair treatment as a performance protocol, not a fix for a flaw. The 2-minute, twice-weekly cadence is the hook anchor. Reaches men who are not actively searching for hair solutions, pulled in by identity resonance instead.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>2 minutes. Twice a week. The follicle protocol.</li><li>You optimize everything else. Your scalp is next.</li><li>786,000 men run this weekly.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>Cold shower. Coffee. Two minutes of micro-infusion. That is the morning stack.</li><li>You track your sleep, your macros, your HRV. Add this.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Clinical-grade micro-infusion. 2 minutes. No mess. No downtime.</li><li>The 5-ingredient scalp protocol. Built for consistency, not clinic visits.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">POV Reel (morning routine style)</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">2-3x weekly application protocol (Men PDP)</div>
+        <div class="verify-chip ok">786K+ happy customers (get.colagea.co)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M4</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">Swiss Precision Credibility</div>
+        <div class="card-tags"><span class="tag edu">Education</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Colagea-exclusive positioning. No white-label competitor can run this angle. Targets the skeptical buyer who has wasted money before. The "engineered in Switzerland" differentiator immediately separates Colagea from the Alibaba-sourced dropship field. Lead with precision engineering, not promises.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Developed to Swiss standards. Tested by dermatologists.</li><li>0.5mm gold micro-needles. Clinical study n=128.</li><li>Not a dropship kit. A patented system built with hair specialists.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>Precision matters when the target is a follicle 0.5mm beneath your scalp.</li><li>Most products in this category are white-labeled. This one is not.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Dermatologically tested. Patented. Ships directly to you.</li><li>The engineering behind Colagea is not something you can replicate with a $5 kit.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Single image or 2-panel carousel</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Developed to Swiss standards" (get.colagea.co)</div>
+        <div class="verify-chip ok">Dermatologically tested, n=128 study (Men PDP + LP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M5</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">No Prescription Needed</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag red-area">Red Area</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Attacks the dependency model of traditional hair loss treatment without naming any drug. The villain is the system: prescriptions, refills, pharmacy markup, and stopping-shedding risk. "Traditional treatments" is the safe framing throughout. Ties directly into the Big Pharma section on the Colagea LP.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>No prescription. No refill. No dependency.</li><li>What if getting your hair back did not require a doctor?</li><li>Traditional treatments come with a catch. Stop them and the shedding restarts.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>The hair loss industry charges you for dependency. We charge you for results.</li><li>No Rx. No side effects. 60-day guarantee.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Plant-based DHT support. Clinically tested. No ongoing prescription required.</li><li>From $23 per month. No refills. No trade-offs.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Comparison static / Short direct-response video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Compliance note</div><div class="meta-cell-val">No drug names. "Traditional treatments" only.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">No Rx, zero side effects (get.colagea.co + Men PDP)</div>
+        <div class="verify-chip warn">Verify: $23/month and 60-day guarantee with client before briefing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M6 -->
+  <div class="angle-card men-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men">M6</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">The Early Noticer</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Targets the 22-32 male who just started noticing thinning. Highest LTV persona, earlier treatment means a longer customer journey. Urgency mechanism: dormant follicles can be reactivated but closed ones cannot. Calm tone throughout, not alarmist. Prevention segment that AlphaInfuse does not touch.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>If you are noticing it now, now is the right time.</li><li>Dormant follicles can be reactivated. Closed ones cannot.</li><li>You caught it early. That is actually good news.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>The men who regret waiting all noticed it early and did nothing.</li><li>You are 26. You noticed it 6 months ago. That window is still open.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Colagea reactivates dormant follicles before they close permanently.</li><li>Without targeted activation, the hair cycle stays incomplete. Start now.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Educational Reel / Calm POV talking head</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Reactivates dormant follicles" (get.colagea.co + Men PDP)</div>
+        <div class="verify-chip ok">"Without targeted follicle activation, hair cycle remains incomplete" (Men PDP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDDIT DIVIDER MEN -->
+  <div id="m-reddit"></div>
+  <div class="divider-label reddit"><span>Reddit-Sourced Angles: M7 to M10</span></div>
+  <p style="font-size:13px;color:var(--ink-faint);margin-bottom:24px;">These four angles are distinct from M1-M6. Each is grounded in a specific, documented behavior or frustration pattern found in r/tressless and r/bald communities.</p>
+
+  <!-- M7 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men-reddit">M7</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/tressless</span></div>
+        <div class="card-title">The Side Effect Escape</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">r/tressless is dense with men who stopped or avoided Rx treatments specifically because of hormonal side effect fears. Community posts describe feeling "trapped" between losing hair and risking their body chemistry. Colagea's Saw Palmetto blocks DHT naturally at the follicle level with zero systemic hormonal impact. This audience is already educated and actively searching for an alternative. They are not anti-treatment, they are anti-trade-off.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Stops DHT at the follicle. Not in your bloodstream.</li><li>Plant-based DHT support. Zero hormonal side effects.</li><li>Finally: DHT control without the systemic trade-off.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I was not willing to trade my hair problem for a hormone problem.</li><li>Saw Palmetto blocks DHT naturally. Directly at the follicle. Not systemically.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Saw Palmetto and Pumpkin Seed Extract. Natural DHT inhibitors. No systemic impact.</li><li>Same target as traditional treatments. None of the biological trade-offs.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC talking head / Ingredient callout static</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Compliance</div><div class="meta-cell-val">No drug names. "Traditional treatments" or "systemic treatments" as category framing only.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Saw Palmetto + Pumpkin Seed as natural DHT inhibitors (Men PDP)</div>
+        <div class="verify-chip ok">Zero side effects, no Rx (get.colagea.co comparison table)</div>
+      </div>
+      <div class="card-note men-note">Different from M5: M5 attacks cost and dependency. M7 attacks the biological trade-off fear. Different emotional entry point, different copy structure needed.</div>
+    </div>
+  </div>
+
+  <!-- M8 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men-reddit">M8</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/bald + dating forums</span></div>
+        <div class="card-title">Hatfishing / The Cap Problem</div>
+        <div class="card-tags"><span class="tag life">Identity</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Reddit and dating communities have documented "hatfishing" extensively: men wearing caps in every photo and on every date to hide thinning hair. r/bald posts describe wearing a hat to bed and planning every outing around whether a cap is acceptable. This is a specific, daily-life pain. The angle does not shame the hat, it offers the exit. Do not confuse this with M2 (Barber Moment). M2 is aspirational. M8 enters through a concealment behavior.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>The hat comes off eventually. Be ready when it does.</li><li>Stop planning your outfits around whether a cap is acceptable.</li><li>Week 4. The hat became optional.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I owned 14 baseball caps. Not because I liked hats.</li><li>Every date. Every photo. Every event. The cap was there. Until it was not.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>82% of users felt more confident about their hair by week 4.</li><li>Visible density improvement. No more dressing around the thinning.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC Reel (first-person, casual/unscripted feel)</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Visible results from week 4 (get.colagea.co clinical stats)</div>
+        <div class="verify-chip ok">82% more confident about their hair by week 4 (get.colagea.co)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M9 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men-reddit">M9</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/tressless</span></div>
+        <div class="card-title">The Waiting Game</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">r/tressless has extensive threads from men who waited 6, 12, even 26 months before seeing Rx treatment results. "It took 26 months before I saw improvement" is a real, documented community quote. Colagea's 4-week visible result timeline is a direct contrast. This angle targets the man already on a slow-burn treatment who is frustrated with the timeline. Different frustration to M5 (cost), this is about time.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Visible results in 4 weeks. Not 6 months. Not a year.</li><li>Week 4. Not month 6. That is the difference.</li><li>You should not need to wait a year to know if something is working.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I spent 8 months on a treatment before seeing any change. Colagea showed something in the first month.</li><li>If your current treatment asks you to wait 6 months before judging it, that is worth thinking about.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Clinical results in 4 weeks. Visible density from the first applications.</li><li>90% reported thicker hair. 86% less shedding. Both visible within weeks.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Timeline comparison carousel / 10 sec direct-response video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Persona</div><div class="meta-cell-val">Rx-veteran on a slow treatment, 28-45</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Visible results from the first weeks" (Men PDP)</div>
+        <div class="verify-chip ok">"Visible density improvement" from week 4 (get.colagea.co)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M10 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num men-reddit">M10</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/tressless DIY community</span></div>
+        <div class="card-title">The DIY Microneedler Upgrade</div>
+        <div class="card-tags"><span class="tag edu">Education</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">r/tressless has an active and well-documented DIY microneedling community. Men are already using home dermarollers, but experts and community members flag hygiene risks, needle reuse, incorrect depth, and inconsistent technique as common failure points. Colagea's pre-loaded, sealed, clinical-grade device solves these exact problems. The pitch: you are already doing the right thing. Here is the clinical version of it. Highest-intent men's angle.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>You are already microneedling. Are you using a clinical-grade device?</li><li>Same principle as your dermaroller. Sterile, pre-loaded, tested. Every session.</li><li>The difference between a home roller and Micro-Infuse: one was designed for this.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>A dermaroller and a Micro-Infuse device both create channels. One was built in a lab. One was not.</li><li>If you are already doing microneedling at home, you are one step from doing it right.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>0.5mm gold micro-needles. Dermatologically tested. Pre-loaded serum. No setup.</li><li>Clinical-grade micro-infusion. Built for consistency, safety, and actual results.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Educational Reel / Comparison carousel (dermaroller vs Colagea)</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Audience signal</div><div class="meta-cell-val">Already product-aware, high purchase intent</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">0.5mm gold micro-needles, Micro-Infuse device (Men PDP)</div>
+        <div class="verify-chip ok">Dermatologically tested, painless application (Men PDP)</div>
+      </div>
+      <div class="card-note green-note">This audience already believes in the mechanism. The hygiene and precision argument is factual, documented by dermatologists, and hard to argue against. Easiest conversion from the full men's set.</div>
+    </div>
+  </div>
+
+  <!-- ===== WOMEN SECTION ===== -->
+  <div id="women" class="section-header" style="margin-top:48px;">
+    <div class="section-icon women">🌸</div>
+    <div>
+      <h2 class="section-title women">Women's SKU Angles</h2>
+      <p class="section-subtitle">10 angles: 6 core + 4 Reddit-sourced. Target audience: US female, 22-52.</p>
+    </div>
+    <div class="section-count women">10</div>
+  </div>
+
+  <div id="w-original"></div>
+  <div class="divider-label"><span>Core Angles: W1 to W6</span></div>
+
+  <!-- W1 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W1</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">Post-Partum Shedding</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">New moms experiencing telogen effluvium at peak shedding 3-6 months post-partum. Emotionally charged audience, actively searching. Colagea's adaptogenic complex (Maca, Red Clover, Angelica Sinensis) directly targets hormonal fluctuation without systemic disruption. Nobody in this category owns this moment at volume.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Post-partum shedding is real. And it is hormonal. This was built for it.</li><li>Nobody warned me about the hair loss after my baby.</li><li>I was back in my pre-baby jeans. My hair took longer.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>Three months after birth and I was pulling fistfuls from the shower drain.</li><li>No Rx. No hormonal disruption. Safe for new moms. Built for exactly this.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Adaptogenic complex targets post-partum hormonal fluctuation. No systemic impact.</li><li>Plant-based. Dermatologist-tested. Designed for the hormonal shift after birth.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Raw UGC (home setting, no studio, first-person)</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Adaptogenic complex (Maca, Red Clover, Angelica Sinensis) targets hormonal fluctuation (Women PDP)</div>
+        <div class="verify-chip ok">No systemic hormonal disruption (Women PDP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W2 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W2</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">The 40s Hormonal Shift</div>
+        <div class="card-tags"><span class="tag bab">BAB</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Women 40-52 experiencing estrogen decline see diffuse density loss across the whole scalp. Nobody runs a topical micro-infusion angle for this life stage. The adaptogenic complex is purpose-built for hormonal adaptation. Tone must be empathetic and calm, not clinical, not alarmist.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Perimenopause takes a lot. Your hair density does not have to be one of them.</li><li>Hormonal hair thinning is not inevitable. It is addressable.</li><li>Your 40s are yours. Get your density back.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>My 40s were supposed to be my decade. Then my hair started thinning and nobody told me it was hormonal.</li><li>This is not about vanity. It is about feeling like myself again.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Adaptogenic complex designed to support hormonal variations. Gentle, plant-based, tested.</li><li>Denser hair from the first applications. No prescription. No side effects.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC testimonial / Warm editorial static</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Safe framing</div><div class="meta-cell-val">"Supports hormonal adaptation" not "treats menopause"</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Designed to support hormonal variations" (Women PDP + homepage)</div>
+        <div class="verify-chip ok">Adaptogenic complex for hormonal fluctuations (Women PDP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W3 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W3</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">Supplement Fatigue</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Women who have spent months on oral hair supplements, 4 pills daily, premium pricing, slow results, are a large and identifiable switcher audience. Colagea's direct follicle delivery bypasses the absorption bottleneck of ingestibles entirely. Nobody addresses this switcher segment directly.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Your body has to absorb a supplement before it reaches your scalp. Colagea skips that step.</li><li>A year of pills. Minimal results. Then I changed the delivery method.</li><li>Supplements work from the inside. Micro-infusion works at the follicle.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>Four pills a day. Months of waiting. The problem was never the formula. It was the delivery.</li><li>Hair supplements have to be digested, absorbed, and circulated before reaching your scalp. This does not.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Micro-Infuse delivers actives directly to the follicle. No absorption lag. No guesswork.</li><li>From the first applications. Not the first months.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Comparison static / "I tried everything" UGC testimonial</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Compliance</div><div class="meta-cell-val">No brand names. "Hair supplements" as category only.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">"Supplements slow-acting, surface serums poorly absorbed" (get.colagea.co)</div>
+        <div class="verify-chip ok">Direct follicle delivery via Micro-Infuse (Women PDP + LP)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W4 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W4</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">Stress Shedding</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">The woman who survived a hard year and is now dealing with the physical aftermath in her hair. Colagea's adaptogenic complex addresses the hormonal root cause of stress-triggered shedding. Open with recognition, move fast to resolution. "Your body is recovering" is the right register throughout.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>The hard year ended. The hair loss came 3 months later.</li><li>Stress hair loss is hormonal. Colagea's formula was built for that.</li><li>Your body was holding on. Then it let go.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I got through the worst year of my life. Then my hair started falling out.</li><li>Stress-triggered shedding has a hormonal cause. Surface serums cannot reach it.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Adaptogenic complex supports scalp recovery through hormonal disruption.</li><li>Plant-based. No Rx. Designed for the shedding that comes after.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC (intimate, first-person voiceover, low production)</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Tone</div><div class="meta-cell-val">Empowering, not dwelling. Quick turn to resolution.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Adaptogenic complex for hormonal fluctuations (Women PDP)</div>
+        <div class="verify-chip ok">"Soothes scalp irritation that weakens follicles" (Colagea homepage)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W5 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W5</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">Chemical Damage Recovery</div>
+        <div class="card-tags"><span class="tag bab">BAB</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Years of bleach, heat, relaxers, or tight styles causing follicle damage. Colagea's Allantoin and Bisabolol (anti-irritation, sensitive-scalp safe) make this a credible recovery angle. Strong with Black women's hairline and color-treated hair segments. Before/after images require Meta health policy review, frame as transformation journey, not shame.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>10 years of color. My follicles were still there. Just dormant.</li><li>My curls came back. My edges came back.</li><li>Soothing formula. Sensitive scalp tested. For hair that has been through something.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I thought the bleach had done permanent damage. Turns out my follicles just needed reactivating.</li><li>No tingling. No greasy residue. Just progress, week after week.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Allantoin and Bisabolol. Anti-irritation actives for sensitive and damaged scalps.</li><li>Reactivates dormant follicles. Gentle enough for chemically processed hair.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Before/after UGC (textured hair representation preferred)</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Note</div><div class="meta-cell-val">Before/after images require Meta health and wellness policy review.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Allantoin and Bisabolol anti-irritation agents (Women PDP)</div>
+        <div class="verify-chip ok">"No greasy feeling, no tingling" (Colagea homepage)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W6 -->
+  <div class="angle-card women-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women">W6</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill original">Original</span></div>
+        <div class="card-title">The Mirror Routine</div>
+        <div class="card-tags"><span class="tag life">Lifestyle</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Identity-first. No hair loss framing in the first 3 seconds. Colagea is one step in a dialed-in self-care routine. No shame, no medical language. Lowest compliance risk of all women's angles. Works well for broad awareness at lower CPM.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Morning ritual: matcha. Skincare. Two minutes of micro-infusion.</li><li>I do not hide my part anymore.</li><li>No appointment. No prescription. Two minutes, twice a week.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>No greasy feeling. No tingling. Just visible progress, week after week.</li><li>I style my hair without trying to hide anything. That is everything.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Fits into your existing routine. 2 minutes. No rinse. No residue.</li><li>Visible density from the first applications. Dermatologist-tested.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Aesthetic lifestyle Reel (product in routine montage)</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">2-3x weekly protocol (Women PDP)</div>
+        <div class="verify-chip ok">"No greasy feeling" + "I style without hiding anything" (Colagea homepage testimonial)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDDIT DIVIDER WOMEN -->
+  <div id="w-reddit"></div>
+  <div class="divider-label reddit"><span>Reddit-Sourced Angles: W7 to W10</span></div>
+  <p style="font-size:13px;color:var(--ink-faint);margin-bottom:24px;">These four angles are distinct from W1-W6. Each is grounded in documented community language from r/FemaleHairLoss, r/birthcontrol, and women's hair loss forums.</p>
+
+  <!-- W7 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women-reddit">W7</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/FemaleHairLoss</span></div>
+        <div class="card-title">The Shower Drain Moment</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">The shower drain is the single most documented moment of panic across women's hair loss communities. "Fistfuls of hair" and "hundreds of strands" are recurring phrases across r/FemaleHairLoss and NPR's 2025 coverage. This is the universal entry point for the women's hair loss journey. It requires no setup. Distinct from W1 (post-partum) and W4 (stress) because it speaks to all causes of female hair loss, not one trigger. Widest reach of any women's angle.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>The shower drain was the first sign. This was the fix.</li><li>Fistfuls of hair. Every morning. Until week 4.</li><li>86% less shedding within the first weeks.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>There was one day in the shower where I had fistfuls of hair coming out. That was the moment I knew.</li><li>I used to dread washing my hair. Now I do not think about it.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>86% reported reduced shedding within the first weeks of use.</li><li>Denser hair from the first applications. Clinical study, n=128.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Raw UGC (shower or mirror moment, unscripted)</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">86% less shedding within first weeks (get.colagea.co clinical stats)</div>
+        <div class="verify-chip ok">"Denser hair from the first applications" (get.colagea.co LP)</div>
+      </div>
+      <div class="card-note women-note">Raw is the key word. Scripted versions of this moment fall flat. The rawness is what stops the scroll.</div>
+    </div>
+  </div>
+
+  <!-- W8 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women-reddit">W8</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/FemaleHairLoss</span></div>
+        <div class="card-title">The Widening Part</div>
+        <div class="card-tags"><span class="tag bab">BAB</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">A widening part line is the most visible symptom of female pattern thinning and diffuse loss. r/FemaleHairLoss posts are full of women photographing their parts. Who-What-Wear's 2025 feature specifically named the widening part as the most common trigger moment for women seeking treatment. The women's equivalent of the receding hairline for men. Specific, visual, and instantly recognizable.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>The part that keeps getting wider. Colagea targets exactly that zone.</li><li>I started parting my hair differently to hide it. Then I stopped having to.</li><li>90% reported visibly thicker hair. The part was the first place I noticed it.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I was changing my part every few weeks to hide how wide it was getting.</li><li>By week 6, I stopped thinking about where I parted my hair.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>90% thicker hair. Visible density improvement from the first applications.</li><li>Targets diffuse thinning at the part. Dermatologically tested.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">Before/after close-up of part line / UGC Reel</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Audience</div><div class="meta-cell-val">All women's personas. Highly visual and specific.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">90% thicker hair, visible density improvement (get.colagea.co clinical stats)</div>
+        <div class="verify-chip ok">"Denser hair from the first applications" (get.colagea.co)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W9 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women-reddit">W9</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/birthcontrol + r/FemaleHairLoss</span></div>
+        <div class="card-title">The Pill Switch Trigger</div>
+        <div class="card-tags"><span class="tag pas">PAS</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Stopping or switching birth control is one of the most common and underdiscussed triggers of female hair loss. Studies show up to 50% of women on hormonal contraceptives experience some degree of shedding when stopping or switching. Reddit's r/birthcontrol and r/FemaleHairLoss have extensive threads from women who did not know this would happen. Shedding peaks 3-6 months after stopping. This hits a younger audience 22-35, is completely distinct from W1/W2/W4, and is uncontested territory in the micro-infusion category.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>Stopped the pill. Three months later, my hair started going too.</li><li>Coming off birth control can trigger shedding. Most brands do not tell you that.</li><li>The hormonal shift after stopping is real. This formula was built for it.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I came off the pill and nobody warned me about what happens to your hair 3 months later.</li><li>Post-pill shedding is hormonal. Plant-based adaptogenic formula. No additional hormones.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>Adaptogenic complex (Maca, Red Clover, Angelica Sinensis) targets post-pill hormonal fluctuation.</li><li>Designed to support hormonal variations. No Rx. No systemic disruption.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC testimonial / Short educational Reel</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Persona</div><div class="meta-cell-val">Women 22-35, recently stopped or switched hormonal contraception</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">Adaptogenic complex (Maca, Red Clover, Angelica Sinensis) targets hormonal fluctuation (Women PDP)</div>
+        <div class="verify-chip ok">"Designed to support hormonal variations" (Women PDP)</div>
+      </div>
+      <div class="card-note women-note">Most specific and underserved trigger in the women's category. Zero competitors running this angle. Reaches a younger audience (22-35) that W1 and W2 miss.</div>
+    </div>
+  </div>
+
+  <!-- W10 -->
+  <div class="angle-card reddit-src">
+    <div class="card-header" onclick="toggle(this)">
+      <span class="card-num women-reddit">W10</span>
+      <div class="card-title-block">
+        <div class="card-source-row"><span class="source-pill reddit">Reddit: r/FemaleHairLoss + Women's Hair Loss Project</span></div>
+        <div class="card-title">The Isolation Tax</div>
+        <div class="card-tags"><span class="tag life">Identity</span><span class="tag">Static / Video</span><span class="tag white-space">White Space</span></div>
+      </div>
+      <span class="chevron">›</span>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">Women's hair loss communities document social withdrawal extensively. Turning down work opportunities, avoiding family photos, skipping events. This is not vanity, it is the hidden daily cost of hair loss on a woman's presence. Distinct from W6 (the Mirror Routine, which is aspirational). W10 enters through the withdrawal behavior and works backward to confidence restoration. Do not let it dwell in the pain.</p>
+            <div class="hooks-section">
+        <div class="hooks-label">Static Hook</div>
+        <ul class="hook-list static-hooks"><li>I stopped being in photos. Then I stopped skipping them.</li><li>Hair loss is not just about hair. It is about showing up.</li><li>82% felt more confident about their hair by week 4.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Video Hook</div>
+        <ul class="hook-list video-hooks"><li>I turned down two work opportunities because of how I felt about my hair. I do not do that anymore.</li><li>It is not just hair. It is whether you avoid the group photo.</li></ul>
+        <div class="hooks-label" style="margin-top:14px;">Punchline</div>
+        <ul class="hook-list punch-hooks"><li>82% more confident about their hair by week 4 of treatment.</li><li>Visible results. Real confidence. Not just a topical. A turning point.</li></ul>
+      </div>
+        <div class="meta-cell"><div class="meta-cell-label">Format</div><div class="meta-cell-val">Static / Video</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Creative Form</div><div class="meta-cell-val">UGC (intimate, personal, emotional but forward-looking)</div></div>
+        <div class="meta-cell"><div class="meta-cell-label">Tone direction</div><div class="meta-cell-val">Open with recognition, move fast to the turn.</div></div>
+      </div>
+      <div class="verify-row">
+        <div class="verify-chip ok">82% more confident by week 4 (get.colagea.co clinical stats)</div>
+        <div class="verify-chip ok">"I style my hair without trying to hide anything" (Colagea homepage testimonial)</div>
+      </div>
+      <div class="card-note women-note">Different from W6: W6 never references loss. W10 enters through documented withdrawal behavior, then moves to recovery. Do not use these two interchangeably in briefing.</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div id="summary" class="summary-section">
+    <h2 class="summary-title">Quick Reference: All 20 Angles</h2>
+    <div class="summary-grid">
+      <div class="summary-card is-men"><div class="summary-card-num">M1</div><div class="summary-card-title">The Delivery Indictment</div></div>
+      <div class="summary-card is-men"><div class="summary-card-num">M2</div><div class="summary-card-title">The Barber Moment</div></div>
+      <div class="summary-card is-men"><div class="summary-card-num">M3</div><div class="summary-card-title">The Protocol Man</div></div>
+      <div class="summary-card is-men"><div class="summary-card-num">M4</div><div class="summary-card-title">Swiss Precision Credibility</div></div>
+      <div class="summary-card is-men"><div class="summary-card-num">M5</div><div class="summary-card-title">No Prescription Needed</div></div>
+      <div class="summary-card is-men"><div class="summary-card-num">M6</div><div class="summary-card-title">The Early Noticer</div></div>
+      <div class="summary-card is-men is-reddit"><div class="summary-card-num">M7 Reddit</div><div class="summary-card-title">The Side Effect Escape</div></div>
+      <div class="summary-card is-men is-reddit"><div class="summary-card-num">M8 Reddit</div><div class="summary-card-title">Hatfishing / The Cap Problem</div></div>
+      <div class="summary-card is-men is-reddit"><div class="summary-card-num">M9 Reddit</div><div class="summary-card-title">The Waiting Game</div></div>
+      <div class="summary-card is-men is-reddit"><div class="summary-card-num">M10 Reddit</div><div class="summary-card-title">The DIY Microneedler Upgrade</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W1</div><div class="summary-card-title">Post-Partum Shedding</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W2</div><div class="summary-card-title">The 40s Hormonal Shift</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W3</div><div class="summary-card-title">Supplement Fatigue</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W4</div><div class="summary-card-title">Stress Shedding</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W5</div><div class="summary-card-title">Chemical Damage Recovery</div></div>
+      <div class="summary-card is-women"><div class="summary-card-num">W6</div><div class="summary-card-title">The Mirror Routine</div></div>
+      <div class="summary-card is-women is-reddit"><div class="summary-card-num">W7 Reddit</div><div class="summary-card-title">The Shower Drain Moment</div></div>
+      <div class="summary-card is-women is-reddit"><div class="summary-card-num">W8 Reddit</div><div class="summary-card-title">The Widening Part</div></div>
+      <div class="summary-card is-women is-reddit"><div class="summary-card-num">W9 Reddit</div><div class="summary-card-title">The Pill Switch Trigger</div></div>
+      <div class="summary-card is-women is-reddit"><div class="summary-card-num">W10 Reddit</div><div class="summary-card-title">The Isolation Tax</div></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>Prepared by <strong>Skyvane</strong> for Colagea, April 2026</span>
+  <span>All claims verified against get.colagea.co, Men PDP, and Women PDP</span>
+  <span>Pending your review. Creative production handled by Skyvane.</span>
+</footer>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.style.transform = isOpen ? '' : 'rotate(90deg)';
+  }
+
+  // Expand M2 and W1 by default as examples
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.card-header');
+    if (cards[1]) toggle(cards[1]);
+    if (cards[10]) toggle(cards[10]);
+  });
+</script>
+</body>
+</html>
